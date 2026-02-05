@@ -17,7 +17,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <img 
-              src="https://customer-assets.emergentagent.com/job_transit-ezefare/artifacts/mqaq6bve_ezefare-logo.png" 
+              src="https://customer-assets.emergentagent.com/job_transit-ezefare/artifacts/ujqro4ie_Logo%20%282%292.jpg" 
               alt="Ezefare Logo" 
               className="h-10 w-auto"
             />
