@@ -1,14 +1,14 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, EmailStr
+from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 
 
 ROOT_DIR = Path(__file__).parent
@@ -27,44 +27,123 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+class ContactSubmissionCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: Optional[str] = None
+    company: Optional[str] = None
+    message: str
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class ContactSubmission(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: Optional[str] = None
+    company: Optional[str] = None
+    message: str
+    status: str = "new"
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+class DemoRequestCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    company: str
+    employees: str
+    message: Optional[str] = None
+
+class DemoRequest(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    company: str
+    employees: str
+    message: Optional[str] = None
+    status: str = "pending"
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+class WaitlistEntryCreate(BaseModel):
+    email: EmailStr
+
+class WaitlistEntry(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    email: str
+    notified: bool = False
+    created_at: datetime = Field(default_factory=datetime.utcnow)
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Ezefare API - B2B Corporate Transport Platform"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+# Contact Form Endpoints
+@api_router.post("/contact")
+async def create_contact_submission(input: ContactSubmissionCreate):
+    try:
+        contact_dict = input.dict()
+        contact_obj = ContactSubmission(**contact_dict)
+        await db.contact_submissions.insert_one(contact_obj.dict())
+        return {"success": True, "message": "Contact request received. We'll get back to you within 24 hours."}
+    except Exception as e:
+        logging.error(f"Error creating contact submission: {e}")
+        raise HTTPException(status_code=500, detail="Failed to submit contact form")
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/contact", response_model=List[ContactSubmission])
+async def get_contact_submissions():
+    try:
+        submissions = await db.contact_submissions.find().sort("created_at", -1).to_list(1000)
+        return [ContactSubmission(**submission) for submission in submissions]
+    except Exception as e:
+        logging.error(f"Error fetching contact submissions: {e}")
+        raise HTTPException(status_code=500, detail="Failed to fetch contact submissions")
+
+# Demo Request Endpoints
+@api_router.post("/demo")
+async def create_demo_request(input: DemoRequestCreate):
+    try:
+        demo_dict = input.dict()
+        demo_obj = DemoRequest(**demo_dict)
+        await db.demo_requests.insert_one(demo_obj.dict())
+        return {"success": True, "message": "Demo request received. Our team will contact you within 24 hours to schedule your demo."}
+    except Exception as e:
+        logging.error(f"Error creating demo request: {e}")
+        raise HTTPException(status_code=500, detail="Failed to submit demo request")
+
+@api_router.get("/demo", response_model=List[DemoRequest])
+async def get_demo_requests():
+    try:
+        requests = await db.demo_requests.find().sort("created_at", -1).to_list(1000)
+        return [DemoRequest(**request) for request in requests]
+    except Exception as e:
+        logging.error(f"Error fetching demo requests: {e}")
+        raise HTTPException(status_code=500, detail="Failed to fetch demo requests")
+
+# Waitlist Endpoints
+@api_router.post("/waitlist")
+async def create_waitlist_entry(input: WaitlistEntryCreate):
+    try:
+        # Check if email already exists
+        existing = await db.waitlist_entries.find_one({"email": input.email})
+        if existing:
+            return {"success": True, "message": "You're already on our waitlist!"}
+        
+        waitlist_dict = input.dict()
+        waitlist_obj = WaitlistEntry(**waitlist_dict)
+        await db.waitlist_entries.insert_one(waitlist_obj.dict())
+        return {"success": True, "message": "Successfully joined the waitlist! We'll notify you when we launch."}
+    except Exception as e:
+        logging.error(f"Error creating waitlist entry: {e}")
+        raise HTTPException(status_code=500, detail="Failed to join waitlist")
+
+@api_router.get("/waitlist", response_model=List[WaitlistEntry])
+async def get_waitlist_entries():
+    try:
+        entries = await db.waitlist_entries.find().sort("created_at", -1).to_list(1000)
+        return [WaitlistEntry(**entry) for entry in entries]
+    except Exception as e:
+        logging.error(f"Error fetching waitlist entries: {e}")
+        raise HTTPException(status_code=500, detail="Failed to fetch waitlist entries")
 
 # Include the router in the main app
 app.include_router(api_router)
