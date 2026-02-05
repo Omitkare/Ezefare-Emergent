@@ -11,13 +11,13 @@ export const navigationLinks = [
 
 export const heroData = {
   badge: 'B2B Corporate Transport Platform',
-  title: 'Corporate Transport &',
-  titleAccent: 'Vendor Operations',
-  subtitle: 'Enterprise-grade platform for managing transport vendors, fleet compliance, scheduling, and operational visibility. Built for HR, Admin, and Operations teams.',
+  title: 'Corporate Transport,',
+  titleAccent: 'Re‑Engineered for Scale',
+  subtitle: 'Ezefare helps enterprises manage corporate transport with reliable fleet partners, clear visibility, and zero vendor dependency. Built for companies that operate across cities and require consistency, control, and confidence in daily transport operations.',
   features: [
-    { icon: 'shield-check', text: 'Enterprise Security' },
-    { icon: 'check-circle', text: 'Compliance-First Design' },
-    { icon: 'briefcase', text: 'Built for Operations Teams' }
+    { icon: 'shield-check', text: 'Multiple Verified Partners' },
+    { icon: 'check-circle', text: 'Reduced Vendor Dependency' },
+    { icon: 'briefcase', text: 'Clear Operational Visibility' }
   ]
 };
 
