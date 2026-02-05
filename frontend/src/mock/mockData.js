@@ -22,25 +22,25 @@ export const heroData = {
 };
 
 export const businessCard = {
-  badge: 'LAUNCHING NOW',
+  badge: 'FOR BUSINESSES',
   title: 'For Businesses',
-  description: 'Manage transport vendors, verify compliance, schedule trips, track operations, and generate reports — all from one platform.',
+  description: 'Manage corporate transport more reliably without juggling multiple vendors or manual coordination.',
   features: [
-    'Vendor onboarding & verification',
-    'Fleet compliance management',
-    'Trip scheduling & tracking',
-    'Operational reporting'
+    'Multiple verified fleet partners',
+    'Reduced vendor dependency',
+    'Clear operational visibility',
+    'Structured engagement with transport companies'
   ],
-  ctaText: 'Book a Demo',
-  ctaLink: '/businesses'
+  ctaText: 'Request a Business Demo',
+  ctaLink: '/demo'
 };
 
 export const customerCard = {
-  badge: 'COMING SOON',
-  title: 'For Customers',
-  description: 'Consumer ride booking experience is planned for a future release. We\'re focused on building the best B2B platform first.',
-  ctaText: 'Learn More',
-  ctaLink: '/customers'
+  badge: 'FOR VENDORS',
+  title: 'For Transport Vendors',
+  description: 'Work with enterprises through a structured platform that values long‑term partnerships and professional standards.',
+  ctaText: 'Partner With Us',
+  ctaLink: '/vendors'
 };
 
 export const footerData = {
