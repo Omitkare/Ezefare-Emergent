@@ -72,6 +72,33 @@ class WaitlistEntry(BaseModel):
     notified: bool = False
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
+class VendorPartnershipCreate(BaseModel):
+    company_name: str
+    owner_name: str
+    contact_number: str
+    email: EmailStr
+    city: str
+    office_address: str
+    fleet_size: str
+    gst_no: str
+    vehicle_type: str
+    operation_details: str
+
+class VendorPartnership(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    company_name: str
+    owner_name: str
+    contact_number: str
+    email: str
+    city: str
+    office_address: str
+    fleet_size: str
+    gst_no: str
+    vehicle_type: str
+    operation_details: str
+    status: str = "pending"
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -144,6 +171,27 @@ async def get_waitlist_entries():
     except Exception as e:
         logging.error(f"Error fetching waitlist entries: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch waitlist entries")
+
+# Vendor Partnership Endpoints
+@api_router.post("/vendor-partnership")
+async def create_vendor_partnership(input: VendorPartnershipCreate):
+    try:
+        vendor_dict = input.dict()
+        vendor_obj = VendorPartnership(**vendor_dict)
+        await db.vendor_partnerships.insert_one(vendor_obj.dict())
+        return {"success": True, "message": "Partnership application received! Our team will review and contact you within 48 hours."}
+    except Exception as e:
+        logging.error(f"Error creating vendor partnership: {e}")
+        raise HTTPException(status_code=500, detail="Failed to submit partnership application")
+
+@api_router.get("/vendor-partnership", response_model=List[VendorPartnership])
+async def get_vendor_partnerships():
+    try:
+        partnerships = await db.vendor_partnerships.find().sort("created_at", -1).to_list(1000)
+        return [VendorPartnership(**partnership) for partnership in partnerships]
+    except Exception as e:
+        logging.error(f"Error fetching vendor partnerships: {e}")
+        raise HTTPException(status_code=500, detail="Failed to fetch vendor partnerships")
 
 # Include the router in the main app
 app.include_router(api_router)
