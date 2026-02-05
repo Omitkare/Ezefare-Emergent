@@ -690,6 +690,11 @@ class EzefareAPITester:
         self.test_waitlist_signup()
         self.test_waitlist_retrieval()
         
+        # Test new vendor partnership endpoints
+        self.test_vendor_partnership_submission()
+        self.test_vendor_partnership_retrieval()
+        self.test_vendor_partnership_error_handling()
+        
         self.test_error_handling()
         
         # Print summary
