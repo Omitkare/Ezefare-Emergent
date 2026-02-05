@@ -28,7 +28,30 @@ const BookDemo = () => {
     setLoading(true);
     
     try {
+      // Send to backend
       const response = await axios.post(`${API}/demo`, formData);
+      
+      // Send emails via EmailJS
+      window.emailjs.send("service_garrpgf", "template_cxo26pc", {
+        form_type: "Demo Request",
+        full_name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company_name: formData.company,
+        city: "",
+        gst: "",
+        address: "",
+        scale: formData.employees,
+        vehicle_type: "",
+        message: formData.message || ""
+      });
+
+      window.emailjs.send("service_garrpgf", "template_i98elp6", {
+        full_name: formData.name,
+        email: formData.email,
+        form_type: "Demo Request"
+      });
+      
       toast({
         title: 'Demo Request Received!',
         description: response.data.message,
