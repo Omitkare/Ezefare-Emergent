@@ -33,7 +33,7 @@ const BookDemo = () => {
       
       // Send emails via EmailJS
       window.emailjs.send("service_garrpgf", "template_cxo26pc", {
-        form_type: "Demo Request",
+        form_type: "Corporate Client Inquiry",
         full_name: formData.name,
         email: formData.email,
         phone: formData.phone,
@@ -49,7 +49,7 @@ const BookDemo = () => {
       window.emailjs.send("service_garrpgf", "template_i98elp6", {
         full_name: formData.name,
         email: formData.email,
-        form_type: "Demo Request"
+        form_type: "Corporate Client Inquiry"
       });
       
       toast({
@@ -95,6 +95,7 @@ const BookDemo = () => {
                   <input
                     type="text"
                     name="name"
+                    id="full_name"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -109,6 +110,7 @@ const BookDemo = () => {
                   <input
                     type="email"
                     name="email"
+                    id="work_email"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -125,6 +127,7 @@ const BookDemo = () => {
                   <input
                     type="tel"
                     name="phone"
+                    id="phone"
                     value={formData.phone}
                     onChange={handleChange}
                     required
@@ -139,6 +142,7 @@ const BookDemo = () => {
                   <input
                     type="text"
                     name="company"
+                    id="company_name"
                     value={formData.company}
                     onChange={handleChange}
                     required
@@ -153,6 +157,7 @@ const BookDemo = () => {
                 </label>
                 <select
                   name="employees"
+                  id="employees"
                   value={formData.employees}
                   onChange={handleChange}
                   required
@@ -172,6 +177,7 @@ const BookDemo = () => {
                 </label>
                 <textarea
                   name="message"
+                  id="requirements"
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
