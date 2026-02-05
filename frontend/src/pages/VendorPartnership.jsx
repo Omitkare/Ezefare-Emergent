@@ -134,6 +134,7 @@ const VendorPartnership = () => {
                     <input
                       type="text"
                       name="company_name"
+                      id="vendor_company"
                       value={formData.company_name}
                       onChange={handleChange}
                       required
@@ -148,6 +149,7 @@ const VendorPartnership = () => {
                     <input
                       type="text"
                       name="owner_name"
+                      id="owner_name"
                       value={formData.owner_name}
                       onChange={handleChange}
                       required
@@ -169,6 +171,7 @@ const VendorPartnership = () => {
                     <input
                       type="tel"
                       name="contact_number"
+                      id="contact_number"
                       value={formData.contact_number}
                       onChange={handleChange}
                       required
@@ -183,6 +186,7 @@ const VendorPartnership = () => {
                     <input
                       type="email"
                       name="email"
+                      id="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -204,6 +208,7 @@ const VendorPartnership = () => {
                     <input
                       type="text"
                       name="city"
+                      id="city"
                       value={formData.city}
                       onChange={handleChange}
                       required
@@ -218,6 +223,7 @@ const VendorPartnership = () => {
                     <input
                       type="text"
                       name="gst_no"
+                      id="gst"
                       value={formData.gst_no}
                       onChange={handleChange}
                       required
@@ -232,6 +238,7 @@ const VendorPartnership = () => {
                   </label>
                   <textarea
                     name="office_address"
+                    id="office_address"
                     value={formData.office_address}
                     onChange={handleChange}
                     required
@@ -252,6 +259,7 @@ const VendorPartnership = () => {
                     </label>
                     <select
                       name="fleet_size"
+                      id="fleet_size"
                       value={formData.fleet_size}
                       onChange={handleChange}
                       required
@@ -269,6 +277,7 @@ const VendorPartnership = () => {
                     </label>
                     <select
                       name="vehicle_type"
+                      id="vehicle_type"
                       value={formData.vehicle_type}
                       onChange={handleChange}
                       required
@@ -290,6 +299,7 @@ const VendorPartnership = () => {
                 </label>
                 <textarea
                   name="operation_details"
+                  id="operation_details"
                   value={formData.operation_details}
                   onChange={handleChange}
                   required
