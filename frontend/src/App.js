@@ -9,6 +9,7 @@ import Vendors from "./pages/Vendors";
 import Company from "./pages/Company";
 import Contact from "./pages/Contact";
 import BookDemo from "./pages/BookDemo";
+import VendorPartnership from "./pages/VendorPartnership";
 import { Toaster } from "./components/ui/sonner";
 
 function App() {
@@ -25,7 +26,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/demo" element={<BookDemo />} />
           <Route path="/about" element={<Company />} />
-          <Route path="/vendor-partnership" element={<Vendors />} />
+          <Route path="/vendor-partnership" element={<VendorPartnership />} />
           <Route path="/partner" element={<Vendors />} />
         </Routes>
         <Footer />
