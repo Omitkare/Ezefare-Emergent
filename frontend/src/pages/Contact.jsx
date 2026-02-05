@@ -31,29 +31,35 @@ const Contact = () => {
       const response = await axios.post(`${API}/contact`, formData);
       
       // Send emails via EmailJS
-      window.emailjs.send("service_garrpgf", "template_cxo26pc", {
-        form_type: "Contact Message",
-        full_name: formData.name,
-        email: formData.email,
-        phone: formData.phone || "",
-        company_name: formData.company || "",
-        city: "",
-        gst: "",
-        address: "",
-        scale: "",
-        vehicle_type: "",
-        message: formData.message
-      });
+      try {
+        await window.emailjs.send("service_garrpgf", "template_cxo26pc", {
+          form_type: "Contact Message",
+          full_name: formData.name,
+          email: formData.email,
+          phone: formData.phone || "",
+          company_name: formData.company || "",
+          city: "",
+          gst: "",
+          address: "",
+          scale: "",
+          vehicle_type: "",
+          message: formData.message
+        });
 
-      window.emailjs.send("service_garrpgf", "template_i98elp6", {
-        full_name: formData.name,
-        email: formData.email,
-        form_type: "Contact Message"
-      });
+        await window.emailjs.send("service_garrpgf", "template_i98elp6", {
+          full_name: formData.name,
+          email: formData.email,
+          form_type: "Contact Message"
+        });
+        
+        console.log("EmailJS: Contact emails sent successfully");
+      } catch (emailError) {
+        console.error("EmailJS error:", emailError);
+      }
       
       toast({
-        title: 'Message Sent!',
-        description: response.data.message,
+        title: 'Thank You!',
+        description: 'Your message has been received. We will get back to you within 24 hours.',
       });
       setFormData({ name: '', email: '', phone: '', company: '', message: '' });
     } catch (error) {

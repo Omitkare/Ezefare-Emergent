@@ -36,29 +36,35 @@ const VendorPartnership = () => {
       const response = await axios.post(`${API}/vendor-partnership`, formData);
       
       // Send emails via EmailJS
-      window.emailjs.send("service_garrpgf", "template_cxo26pc", {
-        form_type: "Vendor Partnership Application",
-        full_name: formData.owner_name,
-        email: formData.email,
-        phone: formData.contact_number,
-        company_name: formData.company_name,
-        city: formData.city,
-        gst: formData.gst_no,
-        address: formData.office_address,
-        scale: formData.fleet_size,
-        vehicle_type: formData.vehicle_type,
-        message: formData.operation_details
-      });
+      try {
+        await window.emailjs.send("service_garrpgf", "template_cxo26pc", {
+          form_type: "Vendor Partnership Application",
+          full_name: formData.owner_name,
+          email: formData.email,
+          phone: formData.contact_number,
+          company_name: formData.company_name,
+          city: formData.city,
+          gst: formData.gst_no,
+          address: formData.office_address,
+          scale: formData.fleet_size,
+          vehicle_type: formData.vehicle_type,
+          message: formData.operation_details
+        });
 
-      window.emailjs.send("service_garrpgf", "template_i98elp6", {
-        full_name: formData.owner_name,
-        email: formData.email,
-        form_type: "Vendor Partnership Application"
-      });
+        await window.emailjs.send("service_garrpgf", "template_i98elp6", {
+          full_name: formData.owner_name,
+          email: formData.email,
+          form_type: "Vendor Partnership Application"
+        });
+        
+        console.log("EmailJS: Vendor partnership emails sent successfully");
+      } catch (emailError) {
+        console.error("EmailJS error:", emailError);
+      }
       
       toast({
-        title: 'Application Submitted!',
-        description: response.data.message,
+        title: 'Thank You!',
+        description: 'Your partnership application has been received. Our team will review and contact you within 48 hours.',
       });
       setFormData({
         company_name: '',

@@ -32,29 +32,35 @@ const BookDemo = () => {
       const response = await axios.post(`${API}/demo`, formData);
       
       // Send emails via EmailJS
-      window.emailjs.send("service_garrpgf", "template_cxo26pc", {
-        form_type: "Corporate Client Inquiry",
-        full_name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        company_name: formData.company,
-        city: "",
-        gst: "",
-        address: "",
-        scale: formData.employees,
-        vehicle_type: "",
-        message: formData.message || ""
-      });
+      try {
+        await window.emailjs.send("service_garrpgf", "template_cxo26pc", {
+          form_type: "Corporate Client Inquiry",
+          full_name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company_name: formData.company,
+          city: "",
+          gst: "",
+          address: "",
+          scale: formData.employees,
+          vehicle_type: "",
+          message: formData.message || ""
+        });
 
-      window.emailjs.send("service_garrpgf", "template_i98elp6", {
-        full_name: formData.name,
-        email: formData.email,
-        form_type: "Corporate Client Inquiry"
-      });
+        await window.emailjs.send("service_garrpgf", "template_i98elp6", {
+          full_name: formData.name,
+          email: formData.email,
+          form_type: "Corporate Client Inquiry"
+        });
+        
+        console.log("EmailJS: Demo emails sent successfully");
+      } catch (emailError) {
+        console.error("EmailJS error:", emailError);
+      }
       
       toast({
-        title: 'Demo Request Received!',
-        description: response.data.message,
+        title: 'Thank You!',
+        description: 'Your demo request has been received. Our team will contact you within 24 hours.',
       });
       setFormData({ name: '', email: '', phone: '', company: '', employees: '', message: '' });
     } catch (error) {
