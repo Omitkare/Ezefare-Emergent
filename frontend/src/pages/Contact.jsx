@@ -32,7 +32,7 @@ const Contact = () => {
       
       // Send emails via EmailJS
       window.emailjs.send("service_garrpgf", "template_cxo26pc", {
-        form_type: "Contact Form",
+        form_type: "Contact Message",
         full_name: formData.name,
         email: formData.email,
         phone: formData.phone || "",
@@ -48,7 +48,7 @@ const Contact = () => {
       window.emailjs.send("service_garrpgf", "template_i98elp6", {
         full_name: formData.name,
         email: formData.email,
-        form_type: "Contact Form"
+        form_type: "Contact Message"
       });
       
       toast({
@@ -98,6 +98,7 @@ const Contact = () => {
                       <input
                         type="text"
                         name="name"
+                        id="name"
                         value={formData.name}
                         onChange={handleChange}
                         required
@@ -112,6 +113,7 @@ const Contact = () => {
                       <input
                         type="email"
                         name="email"
+                        id="email"
                         value={formData.email}
                         onChange={handleChange}
                         required
@@ -128,6 +130,7 @@ const Contact = () => {
                       <input
                         type="tel"
                         name="phone"
+                        id="phone"
                         value={formData.phone}
                         onChange={handleChange}
                         className="w-full px-4 py-3 bg-black border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
@@ -141,6 +144,7 @@ const Contact = () => {
                       <input
                         type="text"
                         name="company"
+                        id="company"
                         value={formData.company}
                         onChange={handleChange}
                         className="w-full px-4 py-3 bg-black border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
@@ -154,6 +158,7 @@ const Contact = () => {
                     </label>
                     <textarea
                       name="message"
+                      id="message"
                       value={formData.message}
                       onChange={handleChange}
                       required
