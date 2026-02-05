@@ -18,10 +18,11 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-xl">E</span>
-              </div>
-              <span className="text-white font-semibold text-xl">Ezefare</span>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_transit-ezefare/artifacts/mqaq6bve_ezefare-logo.png" 
+                alt="Ezefare Logo" 
+                className="h-10 w-auto"
+              />
             </Link>
             <p className="text-gray-400 text-sm mb-6 leading-relaxed">
               {footerData.description}
