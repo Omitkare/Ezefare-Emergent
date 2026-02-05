@@ -18,7 +18,30 @@ const Customers = () => {
     setLoading(true);
     
     try {
+      // Send to backend
       const response = await axios.post(`${API}/waitlist`, { email });
+      
+      // Send emails via EmailJS
+      window.emailjs.send("service_garrpgf", "template_cxo26pc", {
+        form_type: "Waitlist Signup",
+        full_name: "",
+        email: email,
+        phone: "",
+        company_name: "",
+        city: "",
+        gst: "",
+        address: "",
+        scale: "",
+        vehicle_type: "",
+        message: "Waitlist signup for consumer platform"
+      });
+
+      window.emailjs.send("service_garrpgf", "template_i98elp6", {
+        full_name: "",
+        email: email,
+        form_type: "Waitlist Signup"
+      });
+      
       toast({
         title: 'Success!',
         description: response.data.message,
