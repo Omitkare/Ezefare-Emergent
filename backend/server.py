@@ -119,7 +119,7 @@ async def create_contact_submission(input: ContactSubmissionCreate):
 @api_router.get("/contact", response_model=List[ContactSubmission])
 async def get_contact_submissions():
     try:
-        submissions = await db.contact_submissions.find().sort("created_at", -1).to_list(1000)
+        submissions = await db.contact_submissions.find().sort("created_at", -1).limit(100).to_list(100)
         return [ContactSubmission(**submission) for submission in submissions]
     except Exception as e:
         logging.error(f"Error fetching contact submissions: {e}")
@@ -140,7 +140,7 @@ async def create_demo_request(input: DemoRequestCreate):
 @api_router.get("/demo", response_model=List[DemoRequest])
 async def get_demo_requests():
     try:
-        requests = await db.demo_requests.find().sort("created_at", -1).to_list(1000)
+        requests = await db.demo_requests.find().sort("created_at", -1).limit(100).to_list(100)
         return [DemoRequest(**request) for request in requests]
     except Exception as e:
         logging.error(f"Error fetching demo requests: {e}")
@@ -166,7 +166,7 @@ async def create_waitlist_entry(input: WaitlistEntryCreate):
 @api_router.get("/waitlist", response_model=List[WaitlistEntry])
 async def get_waitlist_entries():
     try:
-        entries = await db.waitlist_entries.find().sort("created_at", -1).to_list(1000)
+        entries = await db.waitlist_entries.find().sort("created_at", -1).limit(100).to_list(100)
         return [WaitlistEntry(**entry) for entry in entries]
     except Exception as e:
         logging.error(f"Error fetching waitlist entries: {e}")
@@ -187,7 +187,7 @@ async def create_vendor_partnership(input: VendorPartnershipCreate):
 @api_router.get("/vendor-partnership", response_model=List[VendorPartnership])
 async def get_vendor_partnerships():
     try:
-        partnerships = await db.vendor_partnerships.find().sort("created_at", -1).to_list(1000)
+        partnerships = await db.vendor_partnerships.find().sort("created_at", -1).limit(100).to_list(100)
         return [VendorPartnership(**partnership) for partnership in partnerships]
     except Exception as e:
         logging.error(f"Error fetching vendor partnerships: {e}")
