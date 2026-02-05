@@ -141,10 +141,11 @@ const Contact = () => {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full bg-red-500 hover:bg-red-600 text-white py-6 text-lg rounded-xl transition-colors duration-200"
+                    disabled={loading}
+                    className="w-full bg-red-500 hover:bg-red-600 text-white py-6 text-lg rounded-xl transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Send Message
-                    <Send className="ml-2" size={20} />
+                    {loading ? 'Sending...' : 'Send Message'}
+                    {!loading && <Send className="ml-2" size={20} />}
                   </Button>
                 </form>
               </div>
