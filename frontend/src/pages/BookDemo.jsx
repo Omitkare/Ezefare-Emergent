@@ -2,9 +2,14 @@ import React, { useState } from 'react';
 import { Calendar, Briefcase, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { useToast } from '../hooks/use-toast';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const BookDemo = () => {
   const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,13 +23,26 @@ const BookDemo = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast({
-      title: 'Demo Request Received!',
-      description: 'Our team will contact you within 24 hours to schedule your demo.',
-    });
-    setFormData({ name: '', email: '', phone: '', company: '', employees: '', message: '' });
+    setLoading(true);
+    
+    try {
+      const response = await axios.post(`${API}/demo`, formData);
+      toast({
+        title: 'Demo Request Received!',
+        description: response.data.message,
+      });
+      setFormData({ name: '', email: '', phone: '', company: '', employees: '', message: '' });
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: error.response?.data?.detail || 'Failed to submit demo request. Please try again.',
+        variant: 'destructive'
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -140,10 +158,11 @@ const BookDemo = () => {
               </div>
               <Button
                 type="submit"
-                className="w-full bg-red-500 hover:bg-red-600 text-white py-6 text-lg rounded-xl transition-colors duration-200"
+                disabled={loading}
+                className="w-full bg-red-500 hover:bg-red-600 text-white py-6 text-lg rounded-xl transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Schedule Demo
-                <ArrowRight className="ml-2" size={20} />
+                {loading ? 'Submitting...' : 'Schedule Demo'}
+                {!loading && <ArrowRight className="ml-2" size={20} />}
               </Button>
             </form>
           </div>
