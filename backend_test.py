@@ -432,6 +432,211 @@ class EzefareAPITester:
                 f"Request failed: {str(e)}"
             )
     
+    def test_vendor_partnership_submission(self):
+        """Test vendor partnership POST endpoint with valid data"""
+        print("=== Testing Vendor Partnership Submission ===")
+        
+        # Test data as specified in the review request
+        vendor_data = {
+            "company_name": "ABC Transport Services",
+            "owner_name": "Rajesh Kumar",
+            "contact_number": "+91 9876543210",
+            "email": "contact@abctransport.com",
+            "city": "Hyderabad",
+            "office_address": "123 Main Street, Jubilee Hills",
+            "fleet_size": "11-25 vehicles",
+            "gst_no": "29XXXXX1234X1ZX",
+            "vehicle_type": "Multiple Types",
+            "operation_details": "We operate premium transport services across South India"
+        }
+        
+        try:
+            response = requests.post(f"{BACKEND_URL}/vendor-partnership", json=vendor_data, timeout=30)
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("success") and "message" in data:
+                    self.log_test(
+                        "Vendor Partnership POST - Valid Data",
+                        True,
+                        f"Vendor partnership submitted successfully: {data['message']}"
+                    )
+                    return True
+                else:
+                    self.log_test(
+                        "Vendor Partnership POST - Valid Data",
+                        False,
+                        f"Invalid response format: {data}",
+                        f"Expected success=True and message field"
+                    )
+            else:
+                self.log_test(
+                    "Vendor Partnership POST - Valid Data",
+                    False,
+                    f"HTTP {response.status_code}: {response.text}",
+                    f"Expected 200 status code"
+                )
+        except Exception as e:
+            self.log_test(
+                "Vendor Partnership POST - Valid Data",
+                False,
+                f"Request failed: {str(e)}",
+                f"Network or connection error"
+            )
+            return False
+        
+        return True
+    
+    def test_vendor_partnership_retrieval(self):
+        """Test vendor partnership GET endpoint"""
+        print("=== Testing Vendor Partnership Retrieval ===")
+        
+        try:
+            response = requests.get(f"{BACKEND_URL}/vendor-partnership", timeout=30)
+            
+            if response.status_code == 200:
+                data = response.json()
+                if isinstance(data, list):
+                    self.log_test(
+                        "Vendor Partnership GET - Retrieve Applications",
+                        True,
+                        f"Retrieved {len(data)} vendor partnership applications successfully"
+                    )
+                    
+                    # Check if our test submission is there and has correct structure
+                    if data:
+                        latest = data[0]  # Should be sorted by created_at desc
+                        required_fields = ["company_name", "owner_name", "contact_number", "email", 
+                                         "city", "office_address", "fleet_size", "gst_no", 
+                                         "vehicle_type", "operation_details"]
+                        if all(field in latest for field in required_fields):
+                            self.log_test(
+                                "Vendor Partnership GET - Data Structure",
+                                True,
+                                "Vendor partnership applications have correct structure with all required fields"
+                            )
+                            
+                            # Verify specific data from our test submission
+                            if (latest.get("company_name") == "ABC Transport Services" and 
+                                latest.get("owner_name") == "Rajesh Kumar"):
+                                self.log_test(
+                                    "Vendor Partnership GET - Data Persistence",
+                                    True,
+                                    "Test submission data persisted correctly in MongoDB"
+                                )
+                            else:
+                                self.log_test(
+                                    "Vendor Partnership GET - Data Persistence",
+                                    False,
+                                    "Test submission data not found or incorrect",
+                                    f"Latest record: {latest}"
+                                )
+                        else:
+                            missing = [f for f in required_fields if f not in latest]
+                            self.log_test(
+                                "Vendor Partnership GET - Data Structure",
+                                False,
+                                f"Vendor partnership applications missing fields: {missing}",
+                                f"Sample record: {latest}"
+                            )
+                else:
+                    self.log_test(
+                        "Vendor Partnership GET - Retrieve Applications",
+                        False,
+                        f"Expected array, got: {type(data)}",
+                        f"Response: {data}"
+                    )
+            else:
+                self.log_test(
+                    "Vendor Partnership GET - Retrieve Applications",
+                    False,
+                    f"HTTP {response.status_code}: {response.text}"
+                )
+        except Exception as e:
+            self.log_test(
+                "Vendor Partnership GET - Retrieve Applications",
+                False,
+                f"Request failed: {str(e)}"
+            )
+    
+    def test_vendor_partnership_error_handling(self):
+        """Test vendor partnership error handling"""
+        print("=== Testing Vendor Partnership Error Handling ===")
+        
+        # Test invalid email format
+        invalid_vendor_data = {
+            "company_name": "Test Company",
+            "owner_name": "Test Owner",
+            "contact_number": "+91 9876543210",
+            "email": "invalid-email-format",  # Invalid email
+            "city": "Test City",
+            "office_address": "Test Address",
+            "fleet_size": "1-10 vehicles",
+            "gst_no": "29XXXXX1234X1ZX",
+            "vehicle_type": "Cars",
+            "operation_details": "Test operations"
+        }
+        
+        try:
+            response = requests.post(f"{BACKEND_URL}/vendor-partnership", json=invalid_vendor_data, timeout=30)
+            
+            if response.status_code == 422:  # FastAPI validation error
+                self.log_test(
+                    "Vendor Partnership Error - Invalid Email",
+                    True,
+                    "Invalid email format properly rejected with 422 status"
+                )
+            elif response.status_code == 400:
+                self.log_test(
+                    "Vendor Partnership Error - Invalid Email",
+                    True,
+                    "Invalid email format properly rejected with 400 status"
+                )
+            else:
+                self.log_test(
+                    "Vendor Partnership Error - Invalid Email",
+                    False,
+                    f"Invalid email not properly rejected: HTTP {response.status_code}",
+                    f"Response: {response.text}"
+                )
+        except Exception as e:
+            self.log_test(
+                "Vendor Partnership Error - Invalid Email",
+                False,
+                f"Request failed: {str(e)}"
+            )
+        
+        # Test missing required fields
+        incomplete_vendor_data = {
+            "company_name": "Test Company",
+            "owner_name": "Test Owner",
+            "email": "test@example.com"
+            # Missing required fields: contact_number, city, office_address, etc.
+        }
+        
+        try:
+            response = requests.post(f"{BACKEND_URL}/vendor-partnership", json=incomplete_vendor_data, timeout=30)
+            
+            if response.status_code in [400, 422]:
+                self.log_test(
+                    "Vendor Partnership Error - Missing Required Fields",
+                    True,
+                    f"Missing required fields properly rejected with {response.status_code} status"
+                )
+            else:
+                self.log_test(
+                    "Vendor Partnership Error - Missing Required Fields",
+                    False,
+                    f"Missing fields not properly rejected: HTTP {response.status_code}",
+                    f"Response: {response.text}"
+                )
+        except Exception as e:
+            self.log_test(
+                "Vendor Partnership Error - Missing Required Fields",
+                False,
+                f"Request failed: {str(e)}"
+            )
+
     def test_api_root(self):
         """Test API root endpoint"""
         print("=== Testing API Root Endpoint ===")
